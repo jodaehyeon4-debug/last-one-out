@@ -12,6 +12,7 @@
   canvas { position: fixed; left: 0; top: 0; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
   #ui, #pad { pointer-events: none; }
   #boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #0d0a14; color: #8a7f74; font: 12px/1.6 Galmuri11, monospace; text-align: center; white-space: pre-wrap; }
+  #boot.err { font-size: 18px; color: #ecdfc8; padding: 0 20px; }
   #boot i { width: 10px; height: 10px; background: #ffcf7a; box-shadow: 0 0 24px 8px #a8551f; animation: b 1.9s steps(6) infinite; }
   @keyframes b { 0%, 60%, 100% { opacity: 1; } 66% { opacity: .2; } 72% { opacity: .9; } 78% { opacity: .1; } }
 </style>
@@ -29,9 +30,21 @@
 <canvas id="pad"></canvas>
 <div id="boot"><i></i><span id="msg">불을 찾는 중</span></div>
 <script>
-  // 시작하지 못하면 검은 화면 대신 까닭을 알린다
-  (function () { var m = document.getElementById('msg'), b = document.getElementById('boot'); function no(t) { if (window.ready) return; b.style.display = 'grid'; m.textContent = '게임을 열지 못했습니다.\n크롬이나 웨일을 최신으로 올린 뒤 다시 열어 주세요.\n\n' + t; }
-    addEventListener('error', function (e) { no(String(e.message || e)); }); addEventListener('unhandledrejection', function (e) { no(String((e.reason && e.reason.message) || e.reason)); }); })();
+  // 켜지 못하면 검은 화면 대신 까닭과 할 일을 알린다
+  (function () {
+    var m = document.getElementById('msg'), b = document.getElementById('boot'), done = 0;
+    function say(t) { if (!b.isConnected) document.body.appendChild(b); b.style.display = 'grid'; b.className = 'err'; m.textContent = t; }
+    function gl() { try { var c = document.createElement('canvas').getContext('webgl2'); if (!c) return false; var x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } }
+    var GPU = '이 브라우저의 그래픽 가속이 꺼져 있어 게임을 열지 못했습니다.\n\n1. 주소창에 chrome://settings/system 을 넣고 엽니다. (웨일은 whale://settings/system)\n2. "가능한 경우 그래픽 가속 사용"을 켭니다.\n3. 브라우저를 완전히 껐다가 다시 엽니다.\n\nGraphics acceleration is off. Turn it on in the browser settings, then restart the browser.';
+    function no(t) { if (window.ready || done) return; done = 1; say(/webgl/i.test(t) || !gl() ? GPU + '\n\n' + t : '게임을 열지 못했습니다.\n새로고침해 보고, 그래도 안 되면 크롬이나 웨일을 최신으로 올려 주세요.\n\n' + t); }
+    // 화면을 화면판에 곧바로 쏘는 설정(desynchronized)은 어떤 그래픽 카드에서 깜깜하게 나와 끈다
+    var P = HTMLCanvasElement.prototype, G = P.getContext;
+    P.getContext = function (k, o) { if (k !== 'webgl2' || !o) return G.apply(this, arguments); var q = Object.assign({}, o); delete q.desynchronized; var c = G.call(this, k, q); if (!c) { delete q.powerPreference; c = G.call(this, k, q); } return c; };
+    addEventListener('error', function (e) { var s = e.target && e.target.tagName === 'SCRIPT'; if (s || e.message) no(s ? '파일을 내려받지 못했습니다. (' + String(e.target.src).split('/').pop() + ')' : String(e.message)); }, true);
+    addEventListener('unhandledrejection', function (e) { no(String((e.reason && e.reason.message) || e.reason)); });
+    var t0 = Date.now(), iv = setInterval(function () { if (window.ready || done) { clearInterval(iv); return; } var s = Math.round((Date.now() - t0) / 1000); if (s >= 5) m.textContent = s < 45 ? '게임을 내려받는 중  ' + s + '초\n처음 한 번만 걸립니다.' : '아직 내려받는 중  ' + s + '초\n너무 오래 걸리면 새로고침해 주세요.'; }, 1000);
+    document.getElementById('view').addEventListener('webglcontextlost', function () { var back = 0; this.addEventListener('webglcontextrestored', function () { back = 1; if (window.ready) b.remove(); }, { once: true }); setTimeout(function () { if (!back) say('그래픽이 멈췄습니다.\n새로고침하면 저장한 곳부터 이어집니다.'); }, 4000); });
+  })();
 </script>
 <script type="module" src="src/main.js"></script>
 </body>
