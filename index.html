@@ -14,13 +14,14 @@
   #boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #0d0a14; color: #8a7f74; font: 12px/1.6 Galmuri11, monospace; text-align: center; white-space: pre-wrap; }
   #boot.err { font-size: 18px; color: #ecdfc8; padding: 0 20px; }
   #boot i { width: 10px; height: 10px; background: #ffcf7a; box-shadow: 0 0 24px 8px #a8551f; animation: b 1.9s steps(6) infinite; }
+  #was { position: fixed; left: 0; right: 0; top: 0; padding: 10px 14px; background: #0d0a14e6; color: #ecdfc8; font: 14px/1.6 Galmuri11, monospace; white-space: pre-wrap; user-select: text; -webkit-user-select: text; cursor: pointer; }
   @keyframes b { 0%, 60%, 100% { opacity: 1; } 66% { opacity: .2; } 72% { opacity: .9; } 78% { opacity: .1; } }
 </style>
 <!-- 미리 부르기 -->
-<link rel="modulepreload" href="src/main.js">
-<link rel="modulepreload" href="src/core-3O6WHIBM.js">
-<link rel="modulepreload" href="src/core-H7YIPE55.js">
-<link rel="modulepreload" href="src/core-HASAHUKY.js">
+<link rel="modulepreload" href="src/main.js?v=1798166095">
+<link rel="modulepreload" href="src/core-DR5BYVCD.js">
+<link rel="modulepreload" href="src/core-4YMQ2MSZ.js">
+<link rel="modulepreload" href="src/core-ML6SA646.js">
 <link rel="modulepreload" href="src/core-JVO2PQF7.js">
 <!-- 미리 부르기 끝 -->
 </head>
@@ -46,6 +47,6 @@
     document.getElementById('view').addEventListener('webglcontextlost', function () { var back = 0; this.addEventListener('webglcontextrestored', function () { back = 1; if (window.ready) b.remove(); }, { once: true }); setTimeout(function () { if (!back) say('그래픽이 멈췄습니다.\n새로고침하면 저장한 곳부터 이어집니다.'); }, 4000); });
   })();
 </script>
-<script type="module" src="src/main.js"></script>
+<script type="module" src="src/main.js?v=1798166095"></script>
 </body>
 </html>
