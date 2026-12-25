@@ -1,0 +1,16 @@
+LAST ONE OUT, 모두 여덟 장 / All eight chapters
+
+그림, 이야기, 곡, 규칙은 모두 이 게임을 위해 새로 만들었습니다. 아래는 빌려 쓴 도구와 소리의 출처입니다.
+All art, story, music and rules were made for this game. Tools and recordings it stands on:
+
+엔진 / Engine
+  Pixelcore v0.3, Copyright (c) 2026 Shikhar, MIT License. https://github.com/xikhar/pixelcore (lib/LICENSE-pixelcore.txt)
+
+글꼴 / Font
+  Galmuri11 and Galmuri14 (subset to the characters this game uses), Copyright (c) 2019-2025 Lee Minseo, SIL Open Font License 1.1. https://quiple.dev/galmuri (src/vendor/LICENSE-Galmuri.txt)
+
+악기 녹음 / Instrument recordings (곡과 효과음은 이 녹음을 음표마다 불러 새로 연주했습니다)
+  Versilian Community Sample Library, CC0. https://github.com/sgossner/VCSL
+  Versilian Studios Chamber Orchestra 2 Community Edition, CC0. https://github.com/sgossner/VSCO-2-CE
+  FreePats Spanish Classical Guitar, CC0. https://github.com/freepats/spanish-classical-guitar
+  MuseScore_General SoundFont, Copyright (c) 2018-2021 S. Christian Collins and others, MIT License. (FluidR3, Copyright (c) 2000-2002, 2008 Frank Wen, MIT License)

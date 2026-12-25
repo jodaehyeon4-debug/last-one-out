@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>LAST ONE OUT</title>
+<meta name="claude:search" content="LAST ONE OUT 전체 여덟 장. 불이 꺼진 마을 캔들웰을 되살리는 도트 액션 RPG. 전기 회로와 전자석, 산과 염기, 비와 비율, 빛과 렌즈, 전구의 연결, 연소의 조건, 원주율(6학년)과 SDGs를 놀이의 규칙으로 배운다. A dark pixel-art action RPG about excuses, darkness and holding hands.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<style>
+  @font-face { font-family: Galmuri11; src: url(src/vendor/Galmuri11.woff2) format('woff2'); font-display: block; }
+  @font-face { font-family: Galmuri14; src: url(src/vendor/Galmuri14.woff2) format('woff2'); font-display: block; }
+  html, body { margin: 0; height: 100%; background: #0d0a14; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; left: 0; top: 0; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+  #ui, #pad { pointer-events: none; }
+  #boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #0d0a14; color: #8a7f74; font: 12px/1.6 Galmuri11, monospace; text-align: center; white-space: pre-wrap; }
+  #boot i { width: 10px; height: 10px; background: #ffcf7a; box-shadow: 0 0 24px 8px #a8551f; animation: b 1.9s steps(6) infinite; }
+  @keyframes b { 0%, 60%, 100% { opacity: 1; } 66% { opacity: .2; } 72% { opacity: .9; } 78% { opacity: .1; } }
+</style>
+<!-- 미리 부르기 -->
+<link rel="modulepreload" href="src/main.js">
+<link rel="modulepreload" href="src/core-3O6WHIBM.js">
+<link rel="modulepreload" href="src/core-H7YIPE55.js">
+<link rel="modulepreload" href="src/core-HASAHUKY.js">
+<link rel="modulepreload" href="src/core-JVO2PQF7.js">
+<!-- 미리 부르기 끝 -->
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="LAST ONE OUT"></canvas>
+<canvas id="ui" width="480" height="270"></canvas>
+<canvas id="pad"></canvas>
+<div id="boot"><i></i><span id="msg">불을 찾는 중</span></div>
+<script>
+  // 시작하지 못하면 검은 화면 대신 까닭을 알린다
+  (function () { var m = document.getElementById('msg'), b = document.getElementById('boot'); function no(t) { if (window.ready) return; b.style.display = 'grid'; m.textContent = '게임을 열지 못했습니다.\n크롬이나 웨일을 최신으로 올린 뒤 다시 열어 주세요.\n\n' + t; }
+    addEventListener('error', function (e) { no(String(e.message || e)); }); addEventListener('unhandledrejection', function (e) { no(String((e.reason && e.reason.message) || e.reason)); }); })();
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
